@@ -21,7 +21,7 @@ export default function HomeQuoteForm() {
 
     const web3key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
     if (!web3key) {
-      setStatus({ ok: false, msg: "Le formulaire n'est pas encore configuré. Merci de nous appeler directement au 06 39 29 48 46." });
+      setStatus({ ok: false, msg: "Le formulaire n'est pas encore configuré. Merci de nous appeler directement au 06 36 29 48 46." });
       return;
     }
 
@@ -47,10 +47,10 @@ export default function HomeQuoteForm() {
         setForm({ name: '', company: '', phone: '', email: '', message: '' });
         setFile(null);
       } else {
-        setStatus({ ok: false, msg: "L'envoi a échoué. Vous pouvez aussi nous appeler au 06 39 29 48 46." });
+        setStatus({ ok: false, msg: "L'envoi a échoué. Vous pouvez aussi nous appeler au 06 36 29 48 46." });
       }
     } catch {
-      setStatus({ ok: false, msg: "L'envoi a échoué. Vous pouvez aussi nous appeler au 06 39 29 48 46." });
+      setStatus({ ok: false, msg: "L'envoi a échoué. Vous pouvez aussi nous appeler au 06 36 29 48 46." });
     } finally {
       setSending(false);
     }
