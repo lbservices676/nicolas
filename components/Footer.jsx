@@ -63,7 +63,7 @@ export default function Footer() {
           <div>
             <h4>Contact</h4>
             <ul>
-              <li>06 39 29 48 46</li>
+              <li>06 36 29 48 46</li>
               <li>lbservices.idf@outlook.fr</li>
               <li>lbservices.fr</li>
             </ul>
