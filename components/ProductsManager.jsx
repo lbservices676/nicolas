@@ -18,7 +18,8 @@ export default function ProductsManager({ initialProducts, categories }) {
   const [form, setForm] = useState(empty);
   const [editing, setEditing] = useState(false);
   const [status, setStatus] = useState(null);
-  const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
+  const [opened, setOpened] = useState({});
   const [uploading, setUploading] = useState(false);
   const supabase = createClient();
 
@@ -36,6 +37,7 @@ export default function ProductsManager({ initialProducts, categories }) {
     setForm({ ...p, price: p.price ?? '', images: Array.isArray(p.images) && p.images.length ? p.images : (p.image_url ? [p.image_url] : []) });
     setEditing(true);
     setStatus(null);
+    document.getElementById('form-produit')?.scrollIntoView({ behavior: 'smooth' });
   };
   const onCancel = () => { setForm(empty); setEditing(false); };
 
@@ -114,55 +116,96 @@ export default function ProductsManager({ initialProducts, categories }) {
     refresh();
   };
 
-  const visibleProducts = filter === 'all' ? products : products.filter((p) => p.category_id === filter);
+  // Recherche sans tenir compte des majuscules ni des accents
+  const normalize = (text) => (text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const catName = (id) => categories.find((c) => c.id === id)?.name || '—';
+
+  const query = normalize(search.trim());
+  const matches = query
+    ? products.filter((p) => normalize(`${p.name} ${p.ref || ''} ${catName(p.category_id)}`).includes(query))
+    : products;
+  const byName = (a, b) => a.name.localeCompare(b.name, 'fr', { numeric: true });
+
+  // Un groupe par univers principal (les sous-univers sont rangés dans leur univers parent)
+  const parents = categories.filter((c) => !c.parent_id || !categories.some((x) => x.id === c.parent_id));
+  const groups = parents.map((parent) => {
+    const ids = [parent.id, ...categories.filter((c) => c.parent_id === parent.id).map((c) => c.id)];
+    return { id: parent.id, name: parent.name, items: matches.filter((p) => ids.includes(p.category_id)).sort(byName) };
+  });
+  const groupedIds = new Set(groups.flatMap((g) => g.items.map((p) => p.id)));
+  const others = matches.filter((p) => !groupedIds.has(p.id)).sort(byName);
+  if (others.length > 0) groups.push({ id: 'none', name: 'Sans univers', items: others });
+
+  // Pendant une recherche, seuls les univers contenant un résultat sont affichés, déjà ouverts
+  const visibleGroups = query ? groups.filter((g) => g.items.length > 0) : groups;
+  const toggle = (id) => setOpened((o) => ({ ...o, [id]: !o[id] }));
 
   return (
     <>
-      <div className="filters" style={{ marginBottom: 20 }}>
-        <button type="button" className={`chip ${filter === 'all' ? 'is-active' : ''}`} onClick={() => setFilter('all')}>Tous</button>
-        {categories.map((c) => (
-          <button key={c.id} type="button" className={`chip ${filter === c.id ? 'is-active' : ''}`} onClick={() => setFilter(c.id)}>{c.name}</button>
-        ))}
+      <input type="search" value={search} onChange={(e) => setSearch(e.target.value)}
+        placeholder="Rechercher un produit (nom ou référence)…" aria-label="Rechercher un produit"
+        style={{ width: '100%', maxWidth: 420, padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 4, marginBottom: 16 }} />
+
+      <div style={{ marginBottom: 32 }}>
+        {visibleGroups.map((g) => {
+          const isOpen = !!query || !!opened[g.id];
+          return (
+            <div key={g.id} style={{ marginBottom: 8 }}>
+              <button type="button" onClick={() => toggle(g.id)} aria-expanded={isOpen}
+                style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', padding: '12px 14px', background: '#fff', border: '1px solid var(--line)', borderRadius: 4, cursor: 'pointer', textAlign: 'left' }}>
+                <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, flexShrink: 0, borderRadius: '50%', background: 'var(--orange)', color: '#fff', fontSize: 18, fontWeight: 700, lineHeight: 1 }}>
+                  {isOpen ? '−' : '+'}
+                </span>
+                <span style={{ fontWeight: 700, color: 'var(--navy)' }}>{g.name}</span>
+                <span style={{ marginLeft: 'auto', fontSize: 13, color: 'var(--steel)' }}>{g.items.length} produit{g.items.length > 1 ? 's' : ''}</span>
+              </button>
+
+              {isOpen && (
+                <div style={{ overflowX: 'auto' }}>
+                  <table className="admin-table">
+                    <thead>
+                      <tr><th>Photo</th><th>Réf.</th><th>Nom</th><th>Univers</th><th>Prix HT</th><th>Statut</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                      {g.items.map((p) => {
+                        const thumb = (Array.isArray(p.images) && p.images[0]) || p.image_url;
+                        return (
+                          <tr key={p.id}>
+                            <td>
+                              {thumb ? (
+                                <img src={thumb} alt="" style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4, border: '1px solid var(--line)' }} />
+                              ) : (
+                                <div style={{ width: 40, height: 40, borderRadius: 4, border: '1px dashed var(--line)' }} />
+                              )}
+                            </td>
+                            <td style={{ fontFamily: 'var(--f-mono)', fontSize: 12 }}>{p.ref || '—'}</td>
+                            <td>{p.name}</td>
+                            <td>{catName(p.category_id)}</td>
+                            <td>{p.price != null ? `${p.price} €` : '—'}</td>
+                            <td><span className={`status-pill ${p.active ? 'traite' : 'en-cours'}`}>{p.active ? 'Publié' : 'Masqué'}</span></td>
+                            <td>
+                              <div className="admin-actions">
+                                <button type="button" className="link-btn" onClick={() => onEdit(p)}>Modifier</button>
+                                <button type="button" className="link-btn danger" onClick={() => onDelete(p.id)}>Supprimer</button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                      {g.items.length === 0 && (
+                        <tr><td colSpan={7} style={{ color: 'var(--steel)' }}>Aucun produit dans cet univers.</td></tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          );
+        })}
+        {visibleGroups.length === 0 && <p style={{ color: 'var(--steel)' }}>Aucun produit trouvé.</p>}
       </div>
 
-      <table className="admin-table" style={{ marginBottom: 32 }}>
-        <thead>
-          <tr><th>Photo</th><th>Réf.</th><th>Nom</th><th>Univers</th><th>Prix HT</th><th>Statut</th><th></th></tr>
-        </thead>
-        <tbody>
-          {visibleProducts.map((p) => {
-            const thumb = (Array.isArray(p.images) && p.images[0]) || p.image_url;
-            return (
-              <tr key={p.id}>
-                <td>
-                  {thumb ? (
-                    <img src={thumb} alt="" style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4, border: '1px solid var(--line)' }} />
-                  ) : (
-                    <div style={{ width: 40, height: 40, borderRadius: 4, border: '1px dashed var(--line)' }} />
-                  )}
-                </td>
-                <td style={{ fontFamily: 'var(--f-mono)', fontSize: 12 }}>{p.ref || '—'}</td>
-                <td>{p.name}</td>
-                <td>{catName(p.category_id)}</td>
-                <td>{p.price != null ? `${p.price} €` : '—'}</td>
-                <td><span className={`status-pill ${p.active ? 'traite' : 'en-cours'}`}>{p.active ? 'Publié' : 'Masqué'}</span></td>
-                <td>
-                  <div className="admin-actions">
-                    <button type="button" className="link-btn" onClick={() => onEdit(p)}>Modifier</button>
-                    <button type="button" className="link-btn danger" onClick={() => onDelete(p.id)}>Supprimer</button>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-          {visibleProducts.length === 0 && (
-            <tr><td colSpan={7} style={{ color: 'var(--steel)' }}>Aucun produit dans cette sélection.</td></tr>
-          )}
-        </tbody>
-      </table>
-
-      <div className="admin-form" style={{ maxWidth: 760 }}>
+      <div id="form-produit" className="admin-form" style={{ maxWidth: 760 }}>
         <h3 style={{ fontFamily: 'var(--f-display)', fontSize: 18, textTransform: 'uppercase', marginBottom: 16 }}>
           {editing ? 'Modifier un produit' : 'Ajouter un produit'}
         </h3>
