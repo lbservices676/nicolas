@@ -479,7 +479,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .prod-card .shot svg{ width:36px; height:36px; opacity:.55; }
 .prod-card .ref{
-  position:absolute; bottom:8px; left:8px;
+  position:absolute; bottom:8px; left:8px; z-index:2;
   font-family:var(--f-mono); font-size:10px; background:var(--navy); color:var(--yellow);
   padding:2px 7px; border-radius:2px; letter-spacing:.04em;
 }
