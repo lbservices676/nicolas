@@ -5,6 +5,16 @@ import { useEffect, useState } from 'react';
 import LogoMark from './LogoMark';
 import { createClient } from '@/lib/supabase/client';
 
+// Univers mis en avant en pied de page (noms identiques à ceux de l'espace admin)
+const MAIN_CATEGORIES = [
+  'EPI & sécurité chantier',
+  'Outillage Electroportatif',
+  'Installation Chantier & Base Vie',
+  'Signalisation & Environnement',
+  'Matériaux & Consommables',
+  'Fixation & visserie',
+];
+
 export default function Footer() {
   const [categories, setCategories] = useState([]);
 
@@ -36,18 +46,12 @@ export default function Footer() {
           <div>
             <h4>Nos produits</h4>
             <ul>
-              {categories.length > 0
-                ? categories.map((c) => (
-                    <li key={c.slug}><Link href={`/produits?category=${c.slug}`}>{c.name}</Link></li>
-                  ))
-                : (
-                  <>
-                    <li><Link href="/produits">Outillage</Link></li>
-                    <li><Link href="/produits">EPI &amp; sécurité</Link></li>
-                    <li><Link href="/produits">Fixation</Link></li>
-                    <li><Link href="/produits">Manutention</Link></li>
-                  </>
-                )}
+              {MAIN_CATEGORIES.map((name) => categories.find((c) => c.name.trim().toLowerCase() === name.toLowerCase()))
+                .filter(Boolean)
+                .map((c) => (
+                  <li key={c.slug}><Link href={`/produits?category=${c.slug}`}>{c.name}</Link></li>
+                ))}
+              <li><Link href="/produits">Voir tout le catalogue →</Link></li>
             </ul>
           </div>
           <div>
