@@ -57,7 +57,6 @@ export default function Footer() {
               <li><Link href="/produits">Nos marques</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               <li><Link href="/panier">Demander un devis</Link></li>
-              <li><Link href="/admin">Espace Pro</Link></li>
             </ul>
           </div>
           <div>
@@ -71,7 +70,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} LB Service. Tous droits réservés.</span>
-          <span><Link href="/mentions-legales">Mentions légales</Link> · <Link href="/admin">Espace professionnel</Link></span>
+          <span><Link href="/mentions-legales">Mentions légales</Link> · <Link href="/confidentialite">Confidentialité</Link></span>
         </div>
       </div>
     </footer>

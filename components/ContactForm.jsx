@@ -86,7 +86,7 @@ export default function ContactForm() {
         </div>
       </div>
       <div className="form-foot">
-        <p className="form-note">Pour une demande de devis produits, utilisez plutôt le panier.</p>
+        <p className="form-note">Pour une demande de devis produits, utilisez plutôt le panier. Vos données servent à vous répondre : <a href="/confidentialite">confidentialité</a>.</p>
         <button type="submit" className="btn btn--primary" disabled={sending}>
           {sending ? 'Envoi en cours…' : 'Envoyer le message'}
         </button>

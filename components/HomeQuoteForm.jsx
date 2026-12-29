@@ -88,7 +88,7 @@ export default function HomeQuoteForm() {
         </div>
       </div>
       <div className="form-foot">
-        <p className="form-note">Champs marqués * obligatoires.</p>
+        <p className="form-note">Champs marqués * obligatoires. Vos données servent à vous répondre : <a href="/confidentialite">confidentialité</a>.</p>
         <button type="submit" className="btn btn--primary" disabled={sending}>
           {sending ? 'Envoi en cours…' : 'Envoyer ma demande'}
         </button>

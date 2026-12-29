@@ -165,7 +165,7 @@ export default function PanierPage() {
                 </div>
               </div>
               <div className="form-foot">
-                <p className="form-note">Votre demande et le contenu du panier nous sont transmis directement.</p>
+                <p className="form-note">Votre demande et le contenu du panier nous sont transmis directement. Vos données servent à vous répondre : <a href="/confidentialite">confidentialité</a>.</p>
                 <button type="submit" className="btn btn--primary" disabled={sending}>
                   {sending ? 'Envoi en cours…' : 'Envoyer ma demande de devis'}
                 </button>
