@@ -16,7 +16,7 @@ export default async function AdminLayout({ children }) {
       <aside className="admin-sidebar">
         <Link href="/admin" className="logo">
           <LogoMark size={34} />
-          <span className="word" style={{ fontSize: 16 }}>LB SERVICE<small>ESPACE PRO</small></span>
+          <span className="word" style={{ fontSize: 16 }}>LB SERVICES<small>ESPACE PRO</small></span>
         </Link>
         <nav>
           <Link href="/admin">Tableau de bord</Link>

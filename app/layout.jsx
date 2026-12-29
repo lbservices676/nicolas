@@ -2,8 +2,8 @@ import './globals.css';
 import { CartProvider } from '@/components/CartProvider';
 
 export const metadata = {
-  title: 'LB Service — Fournitures & équipement pour le BTP',
-  description: 'LB Service fournit outillage, EPI, fixations, manutention, abrasifs et plomberie aux professionnels du BTP et des travaux publics.',
+  title: 'LB Services — Fournitures & équipement pour le BTP',
+  description: 'LB Services fournit outillage, EPI, fixations, manutention, abrasifs et plomberie aux professionnels du BTP et des travaux publics.',
 };
 
 export default function RootLayout({ children }) {

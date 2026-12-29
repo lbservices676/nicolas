@@ -2,7 +2,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
 
-export const metadata = { title: 'Contact — LB Service' };
+export const metadata = { title: 'Contact — LB Services' };
 
 export default function ContactPage() {
   return (

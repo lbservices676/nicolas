@@ -19,6 +19,15 @@ async function getProduct(id) {
   return { product, category };
 }
 
+export async function generateMetadata({ params }) {
+  const { product, category } = await getProduct(params.id);
+  if (!product) return {};
+  return {
+    title: `${product.name} — LB Services`,
+    description: product.description?.slice(0, 155) || `${product.name}${category ? ` (${category.name})` : ''} : demandez votre devis à LB Services, fournitures BTP et TP.`,
+  };
+}
+
 export default async function ProductDetailPage({ params }) {
   const { product, category } = await getProduct(params.id);
   if (!product) notFound();
@@ -77,9 +86,9 @@ export default async function ProductDetailPage({ params }) {
               <span style={{ fontFamily: 'var(--f-display)', fontSize: 30, color: product.on_promo ? 'var(--orange)' : 'var(--navy)' }}>
                 {product.price != null ? `${product.price} €` : 'Prix sur devis'}
               </span>
-              <span style={{ fontFamily: 'var(--f-mono)', fontSize: 12, color: 'var(--steel)', textTransform: 'uppercase', marginLeft: 8 }}>
+              {product.price != null && <span style={{ fontFamily: 'var(--f-mono)', fontSize: 12, color: 'var(--steel)', textTransform: 'uppercase', marginLeft: 8 }}>
                 HT / {product.unit || 'unité'}
-              </span>
+              </span>}
             </div>
 
             <ProductDetailActions product={product} />

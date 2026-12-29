@@ -64,7 +64,7 @@ export default function PanierPage() {
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             access_key: web3key,
-            subject: 'Nouvelle demande de devis — site LB Service',
+            subject: 'Nouvelle demande de devis — site LB Services',
             Nom: form.name,
             Entreprise: form.company,
             Email: form.email,

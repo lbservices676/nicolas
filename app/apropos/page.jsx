@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export const metadata = { title: 'À propos — LB Service' };
+export const metadata = { title: 'À propos — LB Services' };
 
 export default function AproposPage() {
   return (
@@ -13,7 +13,7 @@ export default function AproposPage() {
         <div className="wrap">
           <span className="breadcrumb">Accueil / À propos</span>
           <h1>Un fournisseur pensé pour le rythme du chantier</h1>
-          <p>LB Service est né d&apos;un constat simple : les équipes BTP perdent trop de temps à courir après leur matériel. Notre métier, c&apos;est de leur en faire gagner.</p>
+          <p>LB Services est né d&apos;un constat simple : les équipes BTP perdent trop de temps à courir après leur matériel. Notre métier, c&apos;est de leur en faire gagner.</p>
         </div>
       </section>
       <div className="hazard hazard--thin"></div>
@@ -26,7 +26,7 @@ export default function AproposPage() {
               Le bon matériel, au bon moment, sur le bon chantier
             </h2>
             <p style={{ color: 'var(--steel)', marginBottom: 16 }}>
-              LB Service fournit aux entreprises du bâtiment et des travaux publics l&apos;outillage, les EPI, la fixation, la manutention, les consommables et la plomberie nécessaires à l&apos;avancement de leurs chantiers.
+              LB Services fournit aux entreprises du bâtiment et des travaux publics l&apos;outillage, les EPI, la fixation, la manutention, les consommables et la plomberie nécessaires à l&apos;avancement de leurs chantiers.
             </p>
             <p style={{ color: 'var(--steel)' }}>
               Notre priorité : la disponibilité. Un chantier qui attend une livraison est un chantier qui coûte cher — nous organisons notre stock et notre logistique pour que ça n&apos;arrive pas.

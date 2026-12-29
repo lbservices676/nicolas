@@ -48,9 +48,9 @@ export default function ProductCard({ product }) {
               </span>
             )}
             <span style={product.on_promo ? { color: 'var(--orange)' } : undefined}>
-              {product.price != null ? `${product.price} €` : '—'}
+              {product.price != null ? `${product.price} €` : 'Prix sur devis'}
             </span>
-            <small>HT / {product.unit || 'unité'}</small>
+            {product.price != null && <small>HT / {product.unit || 'unité'}</small>}
           </span>
           <button type="button" className="addbtn" onClick={handleAdd} disabled={added}>
             {added ? 'Ajouté ✓' : 'Ajouter'}

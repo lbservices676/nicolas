@@ -81,7 +81,7 @@ export default async function HomePage() {
     },
     {
       type: 'cta',
-      eyebrow: 'LB Service',
+      eyebrow: 'LB Services',
       title: 'Vous cherchez une référence ?',
       text: 'Envoyez-nous votre besoin, nous recherchons la solution adaptée auprès de nos fabricants et partenaires.',
       cta: 'Demander un devis',
@@ -143,7 +143,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="hero-plate">
-            <span className="tag">Pourquoi LB Service</span>
+            <span className="tag">Pourquoi LB Services</span>
             <ul>
               <li><span className="dot"></span>Stock permanent sur les références les plus utilisées</li>
               <li><span className="dot"></span>Devis chiffré sous 24h ouvrées</li>
@@ -231,7 +231,7 @@ export default async function HomePage() {
       <section className="diff-band">
         <div className="wrap diff-band-inner">
           <div>
-            <span className="eyebrow" style={{ color: 'var(--yellow)' }}>LB Service</span>
+            <span className="eyebrow" style={{ color: 'var(--yellow)' }}>LB Services</span>
             <h2>Pas juste un catalogue.<br />Un vrai interlocuteur.</h2>
             <p>
               Chez LB Services, nous ne nous contentons pas de vous présenter un catalogue.
@@ -242,7 +242,7 @@ export default async function HomePage() {
               <strong>Notre objectif :</strong> vous faire gagner du temps et vous permettre de garder
               votre chantier en mouvement.
             </p>
-            <Link href="/contact" className="btn btn--primary">Parler à LB Service</Link>
+            <Link href="/contact" className="btn btn--primary">Parler à LB Services</Link>
           </div>
           <div className="diff-contact-card">
             <a href="tel:0636294846">

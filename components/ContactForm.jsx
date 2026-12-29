@@ -28,7 +28,7 @@ export default function ContactForm() {
     try {
       const data = new FormData();
       data.append('access_key', web3key);
-      data.append('subject', 'Nouveau message — site LB Service');
+      data.append('subject', 'Nouveau message — site LB Services');
       data.append('Nom', form.name);
       data.append('Email', form.email);
       data.append('Téléphone', form.phone);

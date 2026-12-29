@@ -35,6 +35,17 @@ async function getData(q, brand, promo) {
   return { categories: categories ?? [], products: products ?? [] };
 }
 
+export async function generateMetadata({ searchParams }) {
+  const slug = searchParams?.category?.trim();
+  const { data: category } = slug
+    ? await createClient().from('categories').select('name, description').eq('slug', slug).maybeSingle()
+    : { data: null };
+  return {
+    title: `${category ? category.name : 'Catalogue produits'} — LB Services`,
+    description: category?.description || `${category ? category.name : 'Catalogue'} : fournitures BTP et TP LB Services, devis sur demande.`,
+  };
+}
+
 export default async function ProduitsPage({ searchParams }) {
   const q = searchParams?.q?.trim() || '';
   const brand = searchParams?.brand?.trim() || '';
@@ -76,7 +87,7 @@ export default async function ProduitsPage({ searchParams }) {
             {parentOfSelected ? ` / ${parentOfSelected.name} / ${selectedCategory.name}` : selectedCategory ? ` / ${selectedCategory.name}` : ''}
           </span>
           <h1>
-            {promo ? '🔥 Nos bons plans' : selectedCategory ? selectedCategory.name : 'Le catalogue LB Service'}
+            {promo ? '🔥 Nos bons plans' : selectedCategory ? selectedCategory.name : 'Le catalogue LB Services'}
           </h1>
           <p>
             {promo

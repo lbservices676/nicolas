@@ -24,7 +24,7 @@ export default function Footer() {
           <div>
             <Link href="/" className="logo" style={{ marginBottom: 14 }}>
               <LogoMark size={38} />
-              <span className="word">LB SERVICE<small>FOURNITURES BTP &amp; TP</small></span>
+              <span className="word">LB SERVICES<small>FOURNITURES BTP &amp; TP</small></span>
             </Link>
             <p style={{ fontSize: 13.5, maxWidth: '32ch', color: 'var(--steel-light)', marginBottom: 6 }}>
               Fournitures professionnelles BTP &amp; TP.
@@ -51,7 +51,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>LB Service</h4>
+            <h4>LB Services</h4>
             <ul>
               <li><Link href="/apropos">À propos</Link></li>
               <li><Link href="/produits">Nos marques</Link></li>
@@ -69,7 +69,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} LB Service. Tous droits réservés.</span>
+          <span>© {new Date().getFullYear()} LB Services. Tous droits réservés.</span>
           <span><Link href="/mentions-legales">Mentions légales</Link> · <Link href="/confidentialite">Confidentialité</Link></span>
         </div>
       </div>
