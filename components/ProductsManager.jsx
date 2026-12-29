@@ -88,6 +88,8 @@ export default function ProductsManager({ initialProducts, categories }) {
       category_id: form.category_id,
       name: form.name,
       ref: form.ref || null,
+      // La marque n'est envoyée que si elle est saisie ou déjà présente sur la fiche
+      ...(form.brand || 'brand' in form ? { brand: form.brand?.trim() || null } : {}),
       description: form.description || null,
       spec: form.spec || null,
       price: form.price === '' ? null : Number(form.price),
@@ -229,6 +231,11 @@ export default function ProductsManager({ initialProducts, categories }) {
             <div className="field">
               <label>Référence</label>
               <input name="ref" value={form.ref || ''} onChange={onChange} placeholder="Ex: REF-014"
+                style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 4, marginTop: 6 }} />
+            </div>
+            <div className="field">
+              <label>Marque</label>
+              <input name="brand" value={form.brand || ''} onChange={onChange} placeholder="Ex: Makita"
                 style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 4, marginTop: 6 }} />
             </div>
             <div className="field">
