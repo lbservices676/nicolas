@@ -23,7 +23,7 @@ async function getData(q, brand, promo) {
     productsQuery = productsQuery.or(`name.ilike.%${q}%,ref.ilike.%${q}%,description.ilike.%${q}%`);
   }
   if (brand) {
-    productsQuery = productsQuery.eq('brand', brand);
+    productsQuery = productsQuery.ilike('brand', `%${brand.split(' ').join('%')}%`);
   }
   if (promo) {
     productsQuery = productsQuery.eq('on_promo', true);

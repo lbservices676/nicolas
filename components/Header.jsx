@@ -36,7 +36,13 @@ export default function Header({ current }) {
       .eq('active', true)
       .not('brand', 'is', null)
       .then(({ data }) => {
-        const uniqueBrands = [...new Set((data ?? []).map((p) => p.brand).filter(Boolean))].sort();
+        // Une seule entrée par marque, même si l'écriture varie (majuscules, espaces)
+        const byKey = new Map();
+        (data ?? []).forEach((p) => {
+          const name = p.brand?.trim().replace(/\s+/g, ' ');
+          if (name && !byKey.has(name.toLowerCase())) byKey.set(name.toLowerCase(), name);
+        });
+        const uniqueBrands = [...byKey.values()].sort((a, b) => a.localeCompare(b, 'fr'));
         setBrands(uniqueBrands);
       });
   }, []);
@@ -113,17 +119,20 @@ export default function Header({ current }) {
           </button>
 
           {brandsOpen && (
-            <div className="univers-dropdown">
-              {brands.length === 0 && (
-                <span style={{ color: 'var(--steel)', fontSize: 13, padding: '4px 12px' }}>
-                  Aucune marque renseignée pour l&apos;instant.
-                </span>
+            <div className="brands-panel">
+              <p className="brands-title">Nos marques</p>
+              {brands.length === 0 ? (
+                <p className="brands-empty">Aucune marque renseignée pour l&apos;instant.</p>
+              ) : (
+                <div className="brands-grid">
+                  {brands.map((b) => (
+                    <Link key={b} href={`/produits?brand=${encodeURIComponent(b)}`} onClick={() => setBrandsOpen(false)}>
+                      {b}
+                    </Link>
+                  ))}
+                </div>
               )}
-              {brands.map((b) => (
-                <Link key={b} href={`/produits?brand=${encodeURIComponent(b)}`} onClick={() => setBrandsOpen(false)}>
-                  {b}
-                </Link>
-              ))}
+              <Link href="/produits" className="brands-all" onClick={() => setBrandsOpen(false)}>Voir tout le catalogue →</Link>
             </div>
           )}
 
