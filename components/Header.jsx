@@ -53,7 +53,7 @@ export default function Header({ current }) {
       <div className="info-bar">
         <div className="wrap">
           <span>Livraison chantier BTP &amp; TP sous 48h</span>
-          <span className="info-bar-since">Au service des Professionnels &amp; des Particuliers depuis 1998</span>
+          <span className="info-bar-since">Au service des Professionnels depuis 1998</span>
           <div className="info-links">
             <Link href="/apropos" {...cur('apropos')}>À propos</Link>
             <Link href="/contact" {...cur('contact')}>Contact</Link>
