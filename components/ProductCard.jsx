@@ -29,7 +29,7 @@ export default function ProductCard({ product }) {
           </span>
         )}
         {product.image_url
-          ? <img src={product.image_url} alt={product.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+          ? <img src={product.image_url} alt={product.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', padding: 12, boxSizing: 'border-box' }} />
           : DEFAULT_ICON}
       </Link>
       <div className="body">
