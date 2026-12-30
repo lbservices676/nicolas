@@ -1002,3 +1002,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .brands-grid a:hover, .brands-grid a:focus-visible{ background:var(--navy); border-color:var(--navy); color:#fff; }
 .brands-all{ display:inline-block; margin-top:14px; font-size:13px; font-weight:600; color:var(--orange); }
 @media (max-width:560px){ .brands-grid{ grid-template-columns:repeat(2,1fr); } }
+
+/* ---------- corrections téléphone ---------- */
+/* les formulaires (champ fichier) ne doivent pas élargir la page */
+.contact-grid > *, .devis-cta-grid > *, .form-row > *{ min-width:0; }
+.field input, .field textarea, .field select{ max-width:100%; min-width:0; }
+@media (max-width: 980px){
+  .contact-grid, .devis-cta-grid{ grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width: 720px){
+  /* menu ouvert : liste alignée à gauche, qui pousse la page au lieu de la recouvrir */
+  .site-header.nav-open .subnav .subnav-inner{
+    height:auto; flex-direction:column; align-items:stretch; gap:0; padding:6px 20px 10px;
+  }
+  .subnav .menu-btn{ display:flex; height:48px; border:none; border-bottom:1px solid var(--line); padding:0; }
+  .subnav .subnav-links{ display:block; height:auto; }
+  .subnav .subnav-links li{ display:block; height:auto; border-bottom:1px solid var(--line); }
+  .subnav .subnav-links a{ display:block; padding:13px 0; border:none; white-space:normal; }
+  .subnav .subnav-right-group{ padding:13px 0 3px; }
+  .brands-panel{ position:static; width:100%; box-shadow:none; padding:14px 0; }
+  .site-header.nav-open .topbar-actions a span{ display:inline; }
+  .topbar-actions a{ display:flex; align-items:center; gap:8px; }
+}
+@media (max-width: 720px){
+  /* le carrousel ne doit pas élargir la page */
+  .carousel{ overflow:hidden; }
+}
