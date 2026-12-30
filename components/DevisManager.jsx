@@ -8,7 +8,28 @@ const STATUS_LABELS = { nouveau: 'Nouveau', 'en-cours': 'En cours', traite: 'Tra
 export default function DevisManager({ initialRequests, itemsByRequest }) {
   const [requests, setRequests] = useState(initialRequests);
   const [openId, setOpenId] = useState(null);
+  const [filter, setFilter] = useState('all');
+  const [error, setError] = useState(null);
   const supabase = createClient();
+
+  const FILTERS = [
+    { key: 'all', label: 'Toutes', test: () => true },
+    { key: 'todo', label: 'À répondre', test: (r) => r.status !== 'traite' },
+    { key: 'done', label: 'Traitées', test: (r) => r.status === 'traite' },
+  ];
+  const visible = requests.filter(FILTERS.find((f) => f.key === filter).test);
+
+  const remove = async (r) => {
+    if (!confirm(`Supprimer définitivement la demande de ${r.name} ?`)) return;
+    setError(null);
+    // select() permet de vérifier que la ligne a bien été supprimée
+    const { data, error: err } = await supabase.from('devis_requests').delete().eq('id', r.id).select('id');
+    if (err || !data?.length) {
+      setError("La suppression a été refusée par la base de données. L'autorisation de supprimer doit être ajoutée dans Supabase.");
+      return;
+    }
+    setRequests((prev) => prev.filter((x) => x.id !== r.id));
+  };
 
   const setStatus = async (id, status) => {
     setRequests((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
@@ -16,12 +37,21 @@ export default function DevisManager({ initialRequests, itemsByRequest }) {
   };
 
   return (
+    <>
+      <div className="filters" style={{ marginBottom: 20 }}>
+        {FILTERS.map((f) => (
+          <button key={f.key} type="button" className={`chip ${filter === f.key ? 'is-active' : ''}`} onClick={() => setFilter(f.key)}>
+            {f.label} ({requests.filter(f.test).length})
+          </button>
+        ))}
+      </div>
+      {error && <div className="form-status show bad" style={{ marginBottom: 16 }}>{error}</div>}
     <table className="admin-table">
       <thead>
         <tr><th>Date</th><th>Client</th><th>Contact</th><th>Articles</th><th>Statut</th><th></th></tr>
       </thead>
       <tbody>
-        {requests.map((r) => {
+        {visible.map((r) => {
           const items = itemsByRequest[r.id] || [];
           const isOpen = openId === r.id;
           return (
@@ -49,6 +79,9 @@ export default function DevisManager({ initialRequests, itemsByRequest }) {
                 <td>
                   <button type="button" className="link-btn" onClick={() => setOpenId(isOpen ? null : r.id)}>
                     {isOpen ? 'Masquer' : 'Détail'}
+                  </button>
+                  <button type="button" className="link-btn danger" style={{ marginLeft: 14 }} onClick={() => remove(r)}>
+                    Supprimer
                   </button>
                 </td>
               </tr>
@@ -78,10 +111,11 @@ export default function DevisManager({ initialRequests, itemsByRequest }) {
             </Fragment>
           );
         })}
-        {requests.length === 0 && (
-          <tr><td colSpan={6} style={{ color: 'var(--steel)' }}>Aucune demande de devis pour l&apos;instant.</td></tr>
+        {visible.length === 0 && (
+          <tr><td colSpan={6} style={{ color: 'var(--steel)' }}>Aucune demande dans cette liste.</td></tr>
         )}
       </tbody>
     </table>
+    </>
   );
 }
