@@ -51,11 +51,16 @@ export default function Header({ current }) {
 
   const onSearch = (e) => {
     e.preventDefault();
+    setOpen(false);
     router.push(q ? `/produits?q=${encodeURIComponent(q)}` : '/produits');
   };
 
   return (
-    <header className={`site-header ${open ? 'nav-open' : ''}`}>
+    <header
+      className={`site-header ${open ? 'nav-open' : ''}`}
+      // tout clic sur un lien du menu le referme, pour voir la page choisie
+      onClick={(e) => { if (e.target.closest('a')) { setOpen(false); setBrandsOpen(false); } }}
+    >
       <div className="info-bar">
         <div className="wrap">
           <span>Livraison chantier BTP &amp; TP sous 48h</span>
