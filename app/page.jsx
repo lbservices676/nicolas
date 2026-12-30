@@ -24,6 +24,8 @@ const CATEGORY_PHOTOS = [
   { keywords: ['signalisation', 'balisage', 'environnement'], image: '/carousel/balisage-signalisation.png' },
   { keywords: ['consommable', 'matériaux', 'materiaux'], image: '/carousel/consommables.png' },
   { keywords: ['base vie', 'installation'], image: '/carousel/base-vie.png' },
+  { keywords: ['matériel de chantier', 'materiel de chantier'], image: '/carousel/materiel-chantier.png' },
+  { keywords: ['innovation'], image: '/carousel/produits-innovation.png' },
 ];
 
 function findCategoryImage(name) {
