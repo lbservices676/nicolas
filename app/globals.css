@@ -1028,3 +1028,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   /* le carrousel ne doit pas élargir la page */
   .carousel{ overflow:hidden; }
 }
+
+/* ---------- image EPI cliquable ---------- */
+.epi-zones{ max-width:1000px; margin:0 auto 44px; }
+.epi-help{ font-weight:600; color:var(--navy); margin-bottom:12px; text-align:center; }
+.epi-image{ position:relative; }
+.epi-image img{ display:block; width:100%; height:auto; border-radius:8px; }
+.epi-spot{ position:absolute; border-radius:12px; border:3px solid transparent; transition:border-color .15s, background .15s; }
+.epi-spot:hover, .epi-spot:focus-visible{ border-color:var(--orange); background:rgba(242,118,12,.08); }
+.epi-dot{ position:absolute; width:4%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; }
+.epi-dot:hover{ box-shadow:0 0 0 3px var(--orange); }
+/* sur téléphone le texte de l'image est petit : boutons en plus */
+.epi-buttons{ display:none; flex-wrap:wrap; gap:8px; margin-top:14px; justify-content:center; }
+@media (max-width: 720px){ .epi-buttons{ display:flex; } }

@@ -1,6 +1,7 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
+import EpiZones from '@/components/EpiZones';
 import { createClient } from '@/lib/supabase/server';
 
 export const revalidate = 0;
@@ -74,7 +75,10 @@ export default async function ProduitsPage({ searchParams }) {
     });
   }
 
-  const noResults = hasFilter && sections.every((s) => products.filter((p) => s.productIds.includes(p.category_id)).length === 0);
+  // La page de l'univers EPI affiche l'image cliquable
+  const showEpiZones = !q && !brand && !promo && !!selectedCategory?.name.toLowerCase().startsWith('epi');
+
+  const noResults = !showEpiZones && hasFilter && sections.every((s) => products.filter((p) => s.productIds.includes(p.category_id)).length === 0);
 
   return (
     <>
@@ -117,6 +121,8 @@ export default async function ProduitsPage({ searchParams }) {
               Cet univers n&apos;existe plus. <a href="/produits" style={{ color: 'var(--orange)' }}>Voir tout le catalogue</a>.
             </p>
           )}
+
+          {showEpiZones && <EpiZones categories={allCategories} />}
 
           {noResults && (
             <p style={{ marginBottom: 32, color: 'var(--steel)' }}>
