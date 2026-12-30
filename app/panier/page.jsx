@@ -32,22 +32,24 @@ export default function PanierPage() {
     try {
       const supabase = createClient();
 
-      const { data: devis, error: devisError } = await supabase
+      // Le numéro de la demande est créé ici : un visiteur a le droit d'enregistrer
+      // une demande, mais pas de la relire (les demandes restent privées).
+      const devisId = crypto.randomUUID();
+      const { error: devisError } = await supabase
         .from('devis_requests')
         .insert({
+          id: devisId,
           name: form.name,
           company: form.company || null,
           email: form.email,
           phone: form.phone || null,
           message: form.message || null,
-        })
-        .select()
-        .single();
+        });
 
       if (devisError) throw devisError;
 
       const rows = items.map((i) => ({
-        devis_request_id: devis.id,
+        devis_request_id: devisId,
         product_id: i.id,
         product_name: i.name,
         quantity: i.quantity,
