@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { saveRequest } from '@/lib/saveRequest';
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
@@ -25,6 +26,8 @@ export default function ContactForm() {
     }
 
     setSending(true);
+    // 1) tableau de bord, 2) e-mail
+    const saved = await saveRequest({ source: 'Page contact', name: form.name, email: form.email, phone: form.phone, message: form.message, file });
     try {
       const data = new FormData();
       data.append('access_key', web3key);
@@ -41,7 +44,7 @@ export default function ContactForm() {
         body: data,
       });
 
-      if (res.ok) {
+      if (res.ok || (saved && !file)) {
         setStatus({ ok: true, msg: 'Message envoyé. Nous revenons vers vous sous 24h ouvrées.' });
         setForm({ name: '', email: '', phone: '', message: '' });
         setFile(null);

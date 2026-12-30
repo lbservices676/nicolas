@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { saveRequest } from '@/lib/saveRequest';
 
 export default function HomeQuoteForm() {
   const [form, setForm] = useState({ name: '', company: '', phone: '', email: '', message: '' });
@@ -26,6 +27,8 @@ export default function HomeQuoteForm() {
     }
 
     setSending(true);
+    // 1) tableau de bord, 2) e-mail
+    const saved = await saveRequest({ source: 'Accueil', name: form.name, company: form.company, email: form.email, phone: form.phone, message: form.message, file });
     try {
       const data = new FormData();
       data.append('access_key', web3key);
@@ -42,7 +45,7 @@ export default function HomeQuoteForm() {
         body: data,
       });
 
-      if (res.ok) {
+      if (res.ok || (saved && !file)) {
         setStatus({ ok: true, msg: 'Demande envoyée ! Nous revenons vers vous sous 24h ouvrées.' });
         setForm({ name: '', company: '', phone: '', email: '', message: '' });
         setFile(null);
