@@ -36,7 +36,7 @@ export default function ConfidentialitePage() {
           <p>3 ans après notre dernier contact. Les documents comptables, comme les factures, sont conservés 10 ans.</p>
 
           <h2 style={h2}>Cookies et stockage</h2>
-          <p>Le site n'utilise ni publicité ni mesure d'audience. Votre panier est enregistré dans votre navigateur, et un cookie technique sert à la connexion de l'administrateur. Les polices d'écriture sont chargées depuis Google Fonts, qui reçoit à cette occasion votre adresse IP.</p>
+          <p>Le site n'utilise pas de publicité. Il compte les pages vues de façon anonyme (page et date uniquement), avec un repère temporaire dans votre navigateur, effacé à la fermeture de l'onglet, pour ne pas compter deux fois la même visite. Votre panier est enregistré dans votre navigateur, et un cookie technique sert à la connexion de l'administrateur. Les polices d'écriture sont chargées depuis Google Fonts, qui reçoit à cette occasion votre adresse IP.</p>
 
           <h2 style={h2}>Vos droits</h2>
           <p>Vous pouvez demander l'accès, la rectification, l'effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur utilisation, en écrivant à <a href="mailto:lbservices.idf@outlook.fr">lbservices.idf@outlook.fr</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>

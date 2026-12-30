@@ -1,5 +1,6 @@
 import './globals.css';
 import { CartProvider } from '@/components/CartProvider';
+import VisitTracker from '@/components/VisitTracker';
 
 export const metadata = {
   title: 'LB Services — Fournitures & équipement pour le BTP',
@@ -11,6 +12,7 @@ export default function RootLayout({ children }) {
     <html lang="fr">
       <body>
         <CartProvider>{children}</CartProvider>
+        <VisitTracker />
       </body>
     </html>
   );
