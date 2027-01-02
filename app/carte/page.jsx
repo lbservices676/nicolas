@@ -1,3 +1,5 @@
+import CarteIntro from '@/components/CarteIntro';
+
 export const metadata = {
   title: 'LB Services — Carte de visite',
   description: 'Appelez, écrivez ou enregistrez le contact LB Services.',
@@ -35,19 +37,32 @@ const btn = {
   fontWeight: 700, background: '#fff', color: '#0b2540',
 };
 
+// Animation d'ouverture : le logo apparaît, puis chaque ligne monte l'une après l'autre
+const ANIM = `
+@keyframes carte-logo { 0%{opacity:0; transform:scale(.3) rotate(-25deg)} 70%{opacity:1; transform:scale(1.08) rotate(3deg)} 100%{opacity:1; transform:none} }
+@keyframes carte-monte { from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:none} }
+.carte-logo{ animation:carte-logo .8s ease-out both; }
+.carte-in{ animation:carte-monte .5s ease-out both; }
+@media (prefers-reduced-motion: reduce){ .carte-logo, .carte-in{ animation:none; } }
+`;
+const delay = (i) => ({ animationDelay: `${0.5 + i * 0.12}s` });
+
 export default function CartePage() {
   return (
+    <CarteIntro>
     <main style={{ minHeight: '100vh', background: '#0b2540', padding: '32px 20px' }}>
+      <style dangerouslySetInnerHTML={{ __html: ANIM }} />
       <div style={{ maxWidth: 420, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ textAlign: 'center', color: '#fff', marginBottom: 12 }}>
-          <img src="/logo.png" alt="" width="110" height="110" style={{ margin: '0 auto 14px', background: '#fff', borderRadius: '50%' }} />
-          <h1 style={{ fontSize: 28, color: '#fff' }}>LB SERVICES</h1>
-          <p style={{ color: '#f2760c', fontWeight: 700 }}>FOURNITURES BTP &amp; TP</p>
-          <p style={{ fontSize: 14, opacity: 0.85 }}>Marolles-en-Brie</p>
+          <img className="carte-logo" src="/logo.png" alt="" width="110" height="110" style={{ margin: '0 auto 14px', background: '#fff', borderRadius: '50%' }} />
+          <h1 className="carte-in" style={{ ...delay(0), fontSize: 28, color: '#fff' }}>Nicolas Fidalgo</h1>
+          <p className="carte-in" style={{ ...delay(1), fontWeight: 700, fontSize: 18 }}>LB SERVICES</p>
+          <p className="carte-in" style={{ ...delay(1), color: '#f2760c', fontWeight: 700 }}>FOURNITURES BTP &amp; TP</p>
         </div>
-        <a href="/LB-Services.vcf" style={{ ...btn, background: '#f2760c', color: '#fff' }}><Icon name="contact" />Enregistrer le contact</a>
-        {LINKS.map((l) => <a key={l.href} href={l.href} style={btn}><Icon name={l.icon} />{l.label}</a>)}
+        <a href="/LB-Services.vcf" className="carte-in" style={{ ...btn, ...delay(2), background: '#f2760c', color: '#fff' }}><Icon name="contact" />Enregistrer le contact</a>
+        {LINKS.map((l, i) => <a key={l.href} href={l.href} className="carte-in" style={{ ...btn, ...delay(3 + i) }}><Icon name={l.icon} />{l.label}</a>)}
       </div>
     </main>
+    </CarteIntro>
   );
 }

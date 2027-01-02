@@ -1,12 +1,10 @@
 BEGIN:VCARD
 VERSION:3.0
-N:;;;;
-FN:LB Services
+N:Fidalgo;Nicolas;;;
+FN:Nicolas Fidalgo
 ORG:LB Services
-X-ABShowAs:COMPANY
 TEL;TYPE=CELL:+33636294846
 EMAIL;TYPE=WORK:lbservices.idf@outlook.fr
-ADR;TYPE=WORK:;;;Marolles-en-Brie;;;France
 URL:https://lbservices.fr
 item1.URL:https://www.linkedin.com/in/lb-services-31459a3a1
 item1.X-ABLabel:LinkedIn
